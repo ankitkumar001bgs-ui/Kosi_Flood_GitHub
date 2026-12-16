@@ -60,7 +60,7 @@ def main():
         st.info("Apply the complete GitHub update and push all project files.")
         st.stop()
     st.markdown("""<style>
-    .block-container {padding-top: 1.1rem; padding-bottom: 0.5rem; max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem;}
+    .block-container {padding-top: 5rem; padding-bottom: 0.5rem; max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem;}
     </style>""", unsafe_allow_html=True)
     # Fixed scrollable iframe keeps its internal navigation and expanded-map behavior intact.
     dashboard_tab, inputs_tab = st.tabs(["Research dashboard & GIS", "Live inputs & water-level research"])
