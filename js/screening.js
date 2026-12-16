@@ -16,7 +16,8 @@ try{
  }
  function render(){
   const e=selected(),o=e.villages,q=$('screen-search').value.trim().toLowerCase(),b=$('screen-block').value,kind=$('screen-detection').value;
-  $('screen-event-preview').src='assets/'+e.image;
+  const imagePath='assets/'+e.image;
+  $('screen-event-preview').src=(window.KOSI_ASSETS&&window.KOSI_ASSETS[imagePath])||imagePath;
   $('screen-source-download').href=e.source_url;
   $('screen-event-stat').textContent=e.start+' to '+e.end+' · '+fmt(e.district.detected_pixels,0)+' of '+fmt(e.district.nonpermanent_pixels,0)+' usable non-permanent district cells detected ('+fmt(e.district.detected_pct)+'%). Selected event only.';
   matched=d.villages.filter(v=>(!b||v.block===b)&&(!q||v.village.toLowerCase().includes(q))&&maxfilter(v.median_elevation_m,$('screen-elev').value)&&maxfilter(v.median_slope_deg,$('screen-slope').value)&&maxfilter(v.min_kosi_distance_km,$('screen-distance').value)&&(kind==='any'||(kind==='detected'&&o[v.id].detected_pixels>0)||(kind==='none'&&o[v.id].nonpermanent_pixels>0&&o[v.id].detected_pixels===0)||(kind==='all3'&&v.events_with_detection===3)));
