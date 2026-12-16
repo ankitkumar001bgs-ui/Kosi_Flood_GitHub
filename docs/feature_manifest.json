@@ -1,0 +1,85 @@
+{
+  "feature_columns": [
+    "season_sin",
+    "season_cos",
+    "khagaria_rain_lag2_mm",
+    "khagaria_rain_previous3d_mm",
+    "khagaria_rain_previous7d_mm",
+    "khagaria_rain_previous14d_mm",
+    "khagaria_temp_lag2_c",
+    "khagaria_humidity_lag2_pct",
+    "chatara_nepal_rain_lag2_mm",
+    "chatara_nepal_rain_previous3d_mm",
+    "chatara_nepal_rain_previous7d_mm",
+    "chatara_nepal_rain_previous14d_mm",
+    "chatara_nepal_temp_lag2_c",
+    "chatara_nepal_humidity_lag2_pct",
+    "upper_kosi_sample_rain_lag2_mm",
+    "upper_kosi_sample_rain_previous3d_mm",
+    "upper_kosi_sample_rain_previous7d_mm",
+    "upper_kosi_sample_rain_previous14d_mm",
+    "upper_kosi_sample_temp_lag2_c",
+    "upper_kosi_sample_humidity_lag2_pct",
+    "western_kosi_sample_rain_lag2_mm",
+    "western_kosi_sample_rain_previous3d_mm",
+    "western_kosi_sample_rain_previous7d_mm",
+    "western_kosi_sample_rain_previous14d_mm",
+    "western_kosi_sample_temp_lag2_c",
+    "western_kosi_sample_humidity_lag2_pct",
+    "birpur_barrage_q_lag2_m3s",
+    "birpur_barrage_q_lag3_m3s",
+    "birpur_barrage_q_change_1d_m3s",
+    "birpur_barrage_q_mean3d_m3s",
+    "birpur_barrage_q_available_lag2",
+    "ghoghepur_q_lag2_m3s",
+    "ghoghepur_q_lag3_m3s",
+    "ghoghepur_q_change_1d_m3s",
+    "ghoghepur_q_mean3d_m3s",
+    "ghoghepur_q_available_lag2",
+    "dhamaraghat_q_lag2_m3s",
+    "dhamaraghat_q_lag3_m3s",
+    "dhamaraghat_q_change_1d_m3s",
+    "dhamaraghat_q_mean3d_m3s",
+    "dhamaraghat_q_available_lag2",
+    "dumri_q_lag2_m3s",
+    "dumri_q_lag3_m3s",
+    "dumri_q_change_1d_m3s",
+    "dumri_q_mean3d_m3s",
+    "dumri_q_available_lag2"
+  ],
+  "feature_count": 46,
+  "target_column": "target_reported_danger",
+  "issuance": "00:00 IST issue date; historical retrospective experiment",
+  "horizons": {
+    "24h": "issue-date daily report flag",
+    "48h": "following-day daily report flag",
+    "72h": "day-after-following daily report flag"
+  },
+  "minimum_input_calendar_lag_days": 2,
+  "split_by_target_year": {
+    "train": [
+      2021,
+      2022
+    ],
+    "validation": [
+      2023
+    ],
+    "test": [
+      2024
+    ]
+  },
+  "missing_data": "Blank is missing. Do not impute until fitting a training-only pipeline.",
+  "excluded": [
+    "actual same-day/future stage",
+    "event labels as inputs",
+    "unverified water-level CSV",
+    "sparse CWC rain before label years",
+    "Kursela downstream discharge"
+  ],
+  "limitations": [
+    "Report-derived gauge crossing proxy, not inundation truth.",
+    "Two-day calendar lag avoids same/future-day input overlap but does not verify real-time source publication latency.",
+    "Data are retrospective and four labeled seasons are limited.",
+    "Do not use as an official warning or safety decision tool."
+  ]
+}

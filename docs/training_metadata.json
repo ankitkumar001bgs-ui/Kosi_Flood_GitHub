@@ -1,0 +1,15 @@
+{
+  "implementation": "Original standard-library logistic regression and randomized tree ensemble; not sklearn or XGBoost",
+  "train": [
+    2021,
+    2022
+  ],
+  "validation": [
+    2023
+  ],
+  "test": [
+    2024
+  ],
+  "selection": "Validation average precision then F1; threshold selected on validation only",
+  "warning": "Retrospective scores; not operational or calibrated flood probabilities."
+}

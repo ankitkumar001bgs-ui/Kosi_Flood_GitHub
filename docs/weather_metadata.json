@@ -1,0 +1,195 @@
+{
+  "rows": 5844,
+  "missing": {
+    "khagaria_PRECTOTCORR": 0,
+    "khagaria_T2M": 0,
+    "khagaria_RH2M": 0,
+    "chatara_nepal_PRECTOTCORR": 0,
+    "chatara_nepal_T2M": 0,
+    "chatara_nepal_RH2M": 0,
+    "upper_kosi_sample_PRECTOTCORR": 0,
+    "upper_kosi_sample_T2M": 0,
+    "upper_kosi_sample_RH2M": 0,
+    "western_kosi_sample_PRECTOTCORR": 0,
+    "western_kosi_sample_T2M": 0,
+    "western_kosi_sample_RH2M": 0
+  },
+  "points": {
+    "khagaria": {
+      "requested_lat_lon": [
+        25.5,
+        86.48
+      ],
+      "returned_geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.48,
+          25.5,
+          56.32
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20100101",
+        "end": "20251231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        }
+      },
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M&community=AG&latitude=25.5&longitude=86.48&start=20100101&end=20251231&format=JSON&time-standard=UTC"
+    },
+    "chatara_nepal": {
+      "requested_lat_lon": [
+        26.87,
+        87.16
+      ],
+      "returned_geometry": {
+        "type": "Point",
+        "coordinates": [
+          87.16,
+          26.87,
+          919.45
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20100101",
+        "end": "20251231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        }
+      },
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M&community=AG&latitude=26.87&longitude=87.16&start=20100101&end=20251231&format=JSON&time-standard=UTC"
+    },
+    "upper_kosi_sample": {
+      "requested_lat_lon": [
+        27.65,
+        86.7
+      ],
+      "returned_geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.7,
+          27.65,
+          2847.6
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20100101",
+        "end": "20251231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        }
+      },
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M&community=AG&latitude=27.65&longitude=86.7&start=20100101&end=20251231&format=JSON&time-standard=UTC"
+    },
+    "western_kosi_sample": {
+      "requested_lat_lon": [
+        27.6,
+        85.9
+      ],
+      "returned_geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.9,
+          27.6,
+          1269.39
+        ]
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "UTC",
+        "start": "20100101",
+        "end": "20251231"
+      },
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        },
+        "T2M": {
+          "units": "C",
+          "longname": "Temperature at 2 Meters"
+        },
+        "RH2M": {
+          "units": "%",
+          "longname": "Relative Humidity at 2 Meters"
+        }
+      },
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M&community=AG&latitude=27.6&longitude=85.9&start=20100101&end=20251231&format=JSON&time-standard=UTC"
+    }
+  }
+}

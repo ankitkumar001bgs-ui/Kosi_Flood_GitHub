@@ -1,0 +1,35 @@
+[
+  {
+    "file": "kosi_discharge_observations.csv",
+    "source_dataset": "https://nwdp.nwic.gov.in/dataset/surface-water-manual-daily-discharge-bihar",
+    "download_url": "https://nwdp.nwic.gov.in/dataset/dba020d8-5bfa-44af-88a4-021150cd6847/resource/71036da3-88ce-4970-8fdd-0456351db972/download/bihar_sw_daily_discharge_manual.csv",
+    "resource_name": "Surface Water Manual Daily Discharge Bihar",
+    "resource_id": "71036da3-88ce-4970-8fdd-0456351db972",
+    "source_file_size_bytes": 4923112,
+    "source_sha256": "d3b62d510b7b26d1d6cf05f6524b8f3f0ab6810cfae9acca7d25515390a759db",
+    "selected_rows": 3647,
+    "resource_license": "Other (Open), per portal resource page"
+  },
+  {
+    "file": "kosi_water_level_UNIT_UNVERIFIED.csv",
+    "source_dataset": "https://nwdp.nwic.gov.in/dataset/surface-water-level-manual-daily-bihar",
+    "download_url": "https://nwdp.nwic.gov.in/dataset/02593231-24d9-450b-b9a9-d17940bc5fe7/resource/e7c7afd1-b829-4cba-a8ff-b84b94299631/download/bihar_sw_daily_water_level_manual.csv",
+    "resource_name": "Water Level Manual Daily Bihar 2020 To 2025",
+    "resource_id": "e7c7afd1-b829-4cba-a8ff-b84b94299631",
+    "source_file_size_bytes": 4957974,
+    "source_sha256": "e91a727b5f40e2e806c367328c379394ede7e5fed5c669db37c745302834900b",
+    "selected_rows": 3647,
+    "resource_license": "Other (Open), per portal resource page"
+  },
+  {
+    "file": "cwc_rainfall_selected_stations.csv",
+    "source_dataset": "https://nwdp.nwic.gov.in/dataset/rainfall-bihar-manual-daily",
+    "download_url": "https://nwdp.nwic.gov.in/dataset/9111083a-d86a-49b9-92cd-1d2e1d77f1e9/resource/47654c7f-0733-4643-9b0c-ad1b9fd47141/download/rainfall_manual_daily_cwc_br_1991_2020.csv",
+    "resource_name": "Rainfall Bihar (1991 - 2020) Manual Daily",
+    "resource_id": "47654c7f-0733-4643-9b0c-ad1b9fd47141",
+    "source_file_size_bytes": 11750713,
+    "source_sha256": "3b4c2a92c363e72494a60d48509675e063ec07aeaffcb2681ee1d9dc1f60b0cf",
+    "selected_rows": 4165,
+    "resource_license": "Other (Open), per portal resource page"
+  }
+]
