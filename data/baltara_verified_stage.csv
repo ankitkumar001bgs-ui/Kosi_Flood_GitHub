@@ -1,0 +1,11 @@
+date,station,water_level_m,measurement_type,source_url
+2021-09-02,Baltara,35.81,annual_report_peak,https://www.cwc.gov.in/sites/default/files/appraisal-report-2021-upload-website.pdf#page=107
+2022-08-05,Baltara,34.99,annual_report_peak,https://cwc.gov.in/sites/default/files/appraisal-report-2022-publication-no..pdf#page=130
+2023-08-25,Baltara,34.26,bulletin_actual,https://cwc.gov.in/sites/default/files/cfcrcwcdfb25.08.2023_1.pdf#page=4
+2023-08-30,Baltara,35.43,annual_report_peak,https://cwc.gov.in/sites/default/files/ffwnappraisal-report-2023.pdf#page=122
+2023-09-16,Baltara,32.88,bulletin_actual,https://cwc.gov.in/sites/default/files/cfcrcwcdfb-16.09.2023_2.pdf#page=4
+2023-10-01,Baltara,32.93,bulletin_actual,https://cwc.gov.in/sites/default/files/cfcrcwcdfb-01.10.2023.pdf#page=4
+2024-08-31,Baltara,34.06,bulletin_actual,https://cwc.gov.in/sites/default/files/cfcrcwcdfb31.08.2024.pdf#page=3
+2024-09-03,Baltara,33.99,bulletin_actual,https://cwc.gov.in/sites/default/files/cfcrcwcdfb03.09.2024_6.pdf#page=3
+2024-09-18,Baltara,33.84,bulletin_actual,https://cwc.gov.in/sites/default/files/cfcrcwcdfb18.09.2024.pdf#page=6
+2024-10-01,Baltara,35.79,annual_report_peak,https://cwc.gov.in/sites/default/files/appraisal-report-2024-publicationcompressed.pdf#page=125

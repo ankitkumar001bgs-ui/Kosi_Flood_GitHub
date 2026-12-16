@@ -63,7 +63,12 @@ def main():
     .block-container {padding-top: 1.1rem; padding-bottom: 0.5rem; max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem;}
     </style>""", unsafe_allow_html=True)
     # Fixed scrollable iframe keeps its internal navigation and expanded-map behavior intact.
-    st.iframe(dashboard, height=920, alt="Interactive Kosi flood research dashboard")
+    dashboard_tab, inputs_tab = st.tabs(["Research dashboard & GIS", "Live inputs & water-level research"])
+    with dashboard_tab:
+        st.iframe(dashboard, height=920, alt="Interactive Kosi flood research dashboard")
+    with inputs_tab:
+        from live_panel import show
+        show()
 
 if __name__ == "__main__":
     main()

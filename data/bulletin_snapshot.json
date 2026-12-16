@@ -1,0 +1,34 @@
+{
+  "source": "https://www.fmiscwrdbihar.gov.in/bulletin/Flood%20Bulletin.pdf",
+  "report_date": "2026-10-31",
+  "retrieved_ist": "2026-12-16T19:46:44.008612+05:30",
+  "rows": [
+    {
+      "station": "Baltara",
+      "district": "Khagaria",
+      "river": "Kosi",
+      "water_level_m": 32.0,
+      "danger_level_m": 33.85,
+      "reported_trend": "Steady",
+      "observation_ist": "2026-10-31T06:00:00+05:30"
+    },
+    {
+      "station": "Basua",
+      "district": "Supaul",
+      "river": "Kosi",
+      "water_level_m": 46.19,
+      "danger_level_m": 47.75,
+      "reported_trend": "Falling",
+      "observation_ist": "2026-10-31T06:00:00+05:30"
+    },
+    {
+      "station": "Hayaghat",
+      "district": "Darbhanga",
+      "river": "Bagmati",
+      "water_level_m": 40.8,
+      "danger_level_m": 45.72,
+      "reported_trend": "Steady",
+      "observation_ist": "2026-10-31T06:00:00+05:30"
+    }
+  ]
+}
