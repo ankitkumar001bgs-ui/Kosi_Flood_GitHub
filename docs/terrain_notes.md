@@ -1,0 +1,4 @@
+# Elevation and satellite evidence update
+Copernicus GLO-30 Public DSM, 2021 release. Native 3600×3600 source tile N25 E086 (WGS84 1 arcsecond). Pixel-center inclusion in existing administrative polygons; native raster statistics. Color image is clipped to district polygon, palette quantized and color legend saturated outside 30–45 m. Not a DTM, not gauge stage or flood depth. Source URLs, hashes, attribution, six NRSC district-level observations in terrain_sources.json. Official map PDFs only linked, not republished. No validated village-level inundation geometry is available. Do not treat elevation as risk, infer causation, or make safety decisions.
+
+To reproduce offline with GDAL/Python, fetch the source tile from its public URL in terrain_sources.json, place it in research/terrain/copernicus_tile.tif, and use the original project's data/gis boundary files. The derive_elevation.py script includes the source-path assumptions.

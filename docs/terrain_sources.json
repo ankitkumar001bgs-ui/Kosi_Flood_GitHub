@@ -1,0 +1,67 @@
+{
+  "source": "Copernicus GLO-30 Public, 2021 release (DSM surface height, nominal 30 m)",
+  "doi": "https://doi.org/10.5270/ESA-c5d3d65",
+  "license_notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "tile": "Copernicus_DSM_COG_10_N25_00_E086_00_DEM.tif",
+  "tile_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_E086_00_DEM/Copernicus_DSM_COG_10_N25_00_E086_00_DEM.tif",
+  "tile_sha256": "7b914cab10e164eefc5f53fbdbfe91c057caf7fdac4b72f33a3971433904c181",
+  "bounds": [
+    86.27875,
+    25.253749999999997,
+    86.85708333333334,
+    25.731805555555553
+  ],
+  "display_range": [
+    30,
+    45
+  ],
+  "pixel_size_deg": 0.0002777777777777778,
+  "district": {
+    "pixels": 1737400,
+    "coverage": 100.0,
+    "p10": 33.49,
+    "median": 36.27,
+    "p90": 39.33,
+    "min": 26.5,
+    "max": 53.67
+  },
+  "events": [
+    {
+      "date": "2024-06-27",
+      "sensor": "Sentinel-1A SAR",
+      "ha": 103,
+      "report": "https://ndem.nrsc.gov.in/documents/Disaster_Document/2024/BR/brflood50dsc27062024_1800hrs/brflood50dsc27062024_1800hrs_report.pdf#page=2"
+    },
+    {
+      "date": "2024-07-14",
+      "sensor": "Sentinel-1A SAR",
+      "ha": 9298,
+      "report": "https://ndem.nrsc.gov.in/documents/Disaster_Document/2024/BR/brflood50dsc14072024_1800hrs/brflood50dsc14072024_1800hrs_report.pdf#page=2"
+    },
+    {
+      "date": "2024-08-10",
+      "sensor": "Sentinel-1A SAR",
+      "ha": 12854,
+      "report": "https://ndrf.nrsc.gov.in/documents/Disaster_Document/2024/BR/brflood50dsc10082024_0600hrs/brflood50dsc10082024_0600hrs_report.pdf#page=2"
+    },
+    {
+      "date": "2024-10-03",
+      "sensor": "RISAT-1A MRS SAR",
+      "ha": 26037,
+      "report": "https://ndem.nrsc.gov.in/documents/Disaster_Document/2024/BR/brflood50dsc03102024_1800hrs/brflood50dsc03102024_1800hrs_report.pdf#page=2"
+    },
+    {
+      "date": "2024-10-09",
+      "sensor": "Resourcesat-2A AWiFS",
+      "ha": 14664,
+      "report": "https://ndem.nrsc.gov.in/documents/Disaster_Document/2024/BR/brflood50dsc09102024_1000hrs/brflood50dsc09102024_1000hrs_report.pdf#page=2"
+    },
+    {
+      "date": "2024-10-13",
+      "sensor": "Sentinel-1A SAR",
+      "ha": 2368,
+      "report": "https://ndem.nrsc.gov.in/documents/Disaster_Document/2024/BR/brflood50dsc13102024_1800hrs/brflood50dsc13102024_1800hrs_report.pdf#page=2"
+    }
+  ],
+  "method": "Native raster pixels whose centers fall inside each simplified administrative polygon; p10, median, p90, minimum, maximum; valid-cell coverage relative to sampled polygon cells. This is surface elevation, not bare-earth level or flood depth. Display ramp clips outside its legend endpoints. NRSC satellite amounts are district-wide snapshots with partial coverage, not village-level inundation."
+}

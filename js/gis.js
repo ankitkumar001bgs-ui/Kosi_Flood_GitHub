@@ -1,6 +1,7 @@
 (function(){
 try{
 const data=JSON.parse(document.getElementById('gis-payload').textContent), $=id=>document.getElementById(id);
+const terrain=JSON.parse($('terrain-payload').textContent),terrainImg=$('terrain-raster');
 const district=data.district.features[0], villages=data.villages.features, rivers=data.rivers.features, stations=data.stations.features;
 const canvas=$('map'),ctx=canvas.getContext('2d'),cos=Math.cos(26*Math.PI/180),colors=['#a4c8e1','#81a7c6','#d9b26f','#dd9360','#b65f53'];
 let center=[86.57,25.49],scale=1,width=1,height=1,selectedV=null,selectedS=0,drag=null,block='',view='district';
@@ -22,7 +23,11 @@ function visibleVillages(){return villages.map((f,i)=>({f,i})).filter(({f})=>!bl
 function draw(){
  size();ctx.clearRect(0,0,width,height);ctx.fillStyle='#edf4f6';ctx.fillRect(0,0,width,height);
  poly(district,'#e0ece8','#587d80',1.6);
- if($('villages').checked){for(const {f,i} of visibleVillages())poly(f,i===selectedV?'#b5d3cb':'#e1ece8',i===selectedV?'#27666b':'#8dabab',i===selectedV?2.4:.7)}
+ const elevationOn=$('terrain-layer').checked, elevationReady=elevationOn&&terrainImg.complete&&terrainImg.naturalWidth>0;
+ $('terrain-map-legend').hidden=!elevationOn;
+ if(elevationReady){const [w,s,e,n]=terrain.bounds,[x,y]=point([w,n]),[right,bottom]=point([e,s]);ctx.drawImage(terrainImg,x,y,right-x,bottom-y);poly(district,null,'#4c6f78',1.6)}
+
+ if($('villages').checked){for(const {f,i} of visibleVillages())poly(f,elevationReady?(i===selectedV?'#ffffff22':null):(i===selectedV?'#b5d3cb':'#e1ece8'),elevationReady?(i===selectedV?'#ffffff':'#2d536a99'):(i===selectedV?'#27666b':'#8dabab'),i===selectedV?2.4:.7)}
  if($('rivers').checked){const main=rivers.filter(f=>String(props(f).rivname||'').toLowerCase()==='kosi river');for(const f of rivers)if(!main.includes(f))line(f,'#8eb8ca',1.15);for(const f of main)line(f,'#087eaa',3)}
  if($('villages').checked&&$('vlabels').checked&&scale>=1050){
   ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -45,7 +50,7 @@ function draw(){
 }
 function option(value,text){const e=document.createElement('option');e.value=value;e.textContent=text;return e}
 function detail(title,lines,source){const e=$('detail');e.replaceChildren();const b=document.createElement('b');b.textContent=title;e.append(b);for(const text of lines){const p=document.createElement('p');p.textContent=text;e.append(p)}if(source){const a=document.createElement('a');a.href=source;a.target='_blank';a.rel='noopener';a.textContent='Source metadata ↗';e.append(a)}}
-function selectVillage(i,focus=true){if(i===null||!villages[i])return;selectedV=i;selectedS=null;$('sselect').value='';$('vselect').value=String(i);const f=villages[i],p=props(f);detail(p.village||'Unnamed record',['Block: '+(String(p.block||'').trim()||'Unspecified')+' · District: '+p.district,'Village code: '+(p.vlcode||'Unavailable'),'No village hazard label assigned.'], 'https://nwdp.nwic.gov.in/dataset/village-boundary');if(focus){view='focus';const b=extent([f]);const mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2;fit([mx-.065,my-.065,mx+.065,my+.065],40)}else draw()}
+function selectVillage(i,focus=true){if(i===null||!villages[i])return;selectedV=i;selectedS=null;$('sselect').value='';$('vselect').value=String(i);const f=villages[i],p=props(f);detail(p.village||'Unnamed record',['Block: '+(String(p.block||'').trim()||'Unspecified')+' · District: '+p.district,'Village code: '+(p.vlcode||'Unavailable'),...(terrain.villages[i]&&terrain.villages[i].median!==null?['DSM median elevation: '+terrain.villages[i].median.toFixed(2)+' m','10th–90th percentile: '+terrain.villages[i].p10.toFixed(2)+'–'+terrain.villages[i].p90.toFixed(2)+' m']:['Elevation sample unavailable']),'No village hazard label assigned.'], 'https://nwdp.nwic.gov.in/dataset/village-boundary');if(focus){view='focus';const b=extent([f]);const mx=(b[0]+b[2])/2,my=(b[1]+b[3])/2;fit([mx-.065,my-.065,mx+.065,my+.065],40)}else draw()}
 function selectStation(i,focus=true){if(i===null||!stations[i])return;selectedS=i;selectedV=null;$('sselect').value=String(i);$('vselect').value='';const f=stations[i],p=props(f),[lon,lat]=f.geometry.coordinates;detail(p.name,[p.type,p.district+' · '+p.river,lat.toFixed(4)+'° N, '+lon.toFixed(4)+'° E',...(p.site_code?['CWC site code: '+p.site_code]:[]),...(p.name==='Baltara'?['Historical CWC warning: 32.85 m · danger: 33.85 m']:[])],p.source);if(focus){view='focus';fit([lon-.13,lat-.13,lon+.13,lat+.13],45)}else draw()}
 function search(){const q=$('vsearch').value.trim().toLowerCase();const matching=visibleVillages().filter(({f})=>String(props(f).village||'').toLowerCase().includes(q));$('vselect').replaceChildren(option('',matching.length+' matching records'),...matching.map(({f,i})=>option(String(i),(props(f).village||'Unnamed')+' — '+(String(props(f).block||'').trim()||'Unspecified'))));if(selectedV!==null&&matching.some(x=>x.i===selectedV))$('vselect').value=String(selectedV)}
 function inRing(p,r){let inside=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))inside=!inside}return inside}
@@ -58,7 +63,8 @@ canvas.addEventListener('pointerup',e=>{if(!drag)return;const moved=drag.moved;d
 canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();zoom(e.deltaY<0?1.25:.8,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 function showAll(){block='';$('block').value='';$('vsearch').value='';search()}
 $('district-btn').onclick=()=>{showAll();districtView()};$('region-btn').onclick=()=>{showAll();regionView()};$('zoom-in').onclick=()=>zoom(1.4);$('zoom-out').onclick=()=>zoom(1/1.4);
-['villages','rivers','stations','vlabels'].forEach(id=>$(id).onchange=draw);
+['villages','rivers','stations','vlabels','terrain-layer'].forEach(id=>$(id).onchange=draw);
+terrainImg.addEventListener('load',()=>{if($('terrain-layer').checked)draw()});
 const blocks=[...new Set(villages.map(f=>String(props(f).block||'').trim()).filter(Boolean))].sort();
 $('block').replaceChildren(option('','All blocks'),...blocks.map(b=>option(b,b)));
 $('block').onchange=e=>{block=e.target.value;selectedV=null;$('vsearch').value='';search();const matching=visibleVillages();if(block&&matching.length){view='focus';fit(extent(matching.map(x=>x.f)),45)}else districtView()};$('vsearch').oninput=search;
