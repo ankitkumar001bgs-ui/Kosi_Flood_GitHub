@@ -48,6 +48,36 @@ def build_dashboard():
         relative = m[1]
         return 'href="' + html.escape(data_uri(relative), quote=True) + '" download="' + html.escape(Path(relative).name, quote=True) + '"'
     page = re.sub(r'href="((?:data|docs|assets)/[^"]+)"(?:\s+download(?:="[^"]*")?)?', link_replace, page)
+    # A fragment hyperlink inside a srcdoc iframe may resolve against its parent
+    # Streamlit URL. Prevent navigation to the app itself: scroll this document.
+    page_navigation = r"""
+<script>
+document.addEventListener("click", function (event) {
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    if (href.startsWith("#")) {
+        event.preventDefault();
+        const id = href.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        // Allow the existing link's own GIS/filter handler to run first.
+        requestAnimationFrame(function () {
+            const scroller = document.scrollingElement || document.documentElement;
+            const nav = document.querySelector(".nav");
+            const offset = nav ? nav.getBoundingClientRect().height + 10 : 10;
+            const top = Math.max(0, scroller.scrollTop + target.getBoundingClientRect().top - offset);
+            scroller.scrollTo({top: top, behavior: "smooth"});
+        });
+    } else if (/^https?:[/][/]/i.test(href)) {
+        // Source websites open separately, keeping the research app intact.
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+    }
+}, true);
+</script>
+"""
+    page = page.replace("</body>", page_navigation + "</body>", 1)
     return page
 
 def main():
@@ -60,7 +90,7 @@ def main():
         st.info("Apply the complete GitHub update and push all project files.")
         st.stop()
     st.markdown("""<style>
-    .block-container {padding-top: 5rem; padding-bottom: 0.5rem; max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem;}
+    .block-container {padding-top: 3.75rem; padding-bottom: 0.5rem; max-width: 100%; padding-left: 0.6rem; padding-right: 0.6rem;}
     </style>""", unsafe_allow_html=True)
     # Fixed scrollable iframe keeps its internal navigation and expanded-map behavior intact.
     dashboard_tab, inputs_tab = st.tabs(["Research dashboard & GIS", "Live inputs & water-level research"])
