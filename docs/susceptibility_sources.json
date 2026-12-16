@@ -1,0 +1,95 @@
+{
+  "bounds": [
+    86.27875,
+    25.253749999999997,
+    86.85708333333334,
+    25.731805555555553
+  ],
+  "slope_display_max_deg": 5,
+  "district_slope": {
+    "median": 0.448,
+    "p10": 0.118,
+    "p90": 2.402,
+    "pixels": 1657648
+  },
+  "distance_source": "NWDP / CWC simplified Kosi River centreline feature, UID_River 30314; straight-line polygon-to-line distance in EPSG:32645, not distance to the river bank, flow path or inundation. Zero denotes intersection with mapped centreline. Interior point is a geometric point on the polygon, not settlement centre.",
+  "slope_source": "Copernicus GLO-30 DSM, UTM 45N (EPSG:32645), resampled bilinear at 30 m; GDAL Horn 3 × 3 slope in degrees; pixel centers inside village polygons. Surface roughness includes structures and vegetation, not surveyed bare-earth slope.",
+  "historical_evidence": "Global Flood Database v1 (MODIS, nominal 250m), three selected event windows in 2008, 2011 and 2014. Pixel-center intersections; usable requires valid binary flooded and permanent-water masks and positive clear-view count. Nonpermanent water detection excludes permanent-water pixels. Selected event cell fraction is descriptive of those three events only, not annual flood frequency or predicted hazard; a zero detection is not proof of safety. Event data may represent flooding and rainfall-related water, and cannot isolate Kosi causation.",
+  "license_notice": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "flood_events": [
+    {
+      "id": "3365",
+      "start": "2008-08-18",
+      "end": "2008-09-24",
+      "source_url": "https://storage.googleapis.com/gfd_v1_4/DFO_3365_From_20080818_to_20080924.zip",
+      "source_sha256": "11ee2923f9ec9227249d88ca53bda7d2860ca7c2881cd01c871755410391ed52",
+      "bounds": [
+        86.27869146325945,
+        25.25164263659975,
+        86.85810482151653,
+        25.732241313603694
+      ],
+      "pixel_size_deg": 0.002245788210298804,
+      "image": "flood_event_3365.png",
+      "district": {
+        "sample_pixels": 26579,
+        "usable_pixels": 26579,
+        "nonpermanent_pixels": 26473,
+        "detected_pixels": 9430,
+        "permanent_pixels": 106,
+        "detected_pct": 35.62,
+        "usable_pct": 100.0
+      }
+    },
+    {
+      "id": "3854",
+      "start": "2011-08-15",
+      "end": "2011-10-02",
+      "source_url": "https://storage.googleapis.com/gfd_v1_4/DFO_3854_From_20110815_to_20111002.zip",
+      "source_sha256": "3747559d0efd3129955060226d9a820fc551450c98ce8a04065b376dbf1a5c5a",
+      "bounds": [
+        86.27869146325945,
+        25.25164263659975,
+        86.85810482151653,
+        25.732241313603694
+      ],
+      "pixel_size_deg": 0.002245788210298804,
+      "image": "flood_event_3854.png",
+      "district": {
+        "sample_pixels": 26579,
+        "usable_pixels": 26579,
+        "nonpermanent_pixels": 26473,
+        "detected_pixels": 8712,
+        "permanent_pixels": 106,
+        "detected_pct": 32.91,
+        "usable_pct": 100.0
+      }
+    },
+    {
+      "id": "4174",
+      "start": "2014-08-14",
+      "end": "2014-09-08",
+      "source_url": "https://storage.googleapis.com/gfd_v1_4/DFO_4174_From_20140814_to_20140908.zip",
+      "source_sha256": "f4a11e3a7688dd539a143bf299a88d1cdd30edd99a2ac9ccfa4a00d1de3c6b94",
+      "bounds": [
+        86.27869146325945,
+        25.25164263659975,
+        86.85810482151653,
+        25.732241313603694
+      ],
+      "pixel_size_deg": 0.002245788210298804,
+      "image": "flood_event_4174.png",
+      "district": {
+        "sample_pixels": 26579,
+        "usable_pixels": 26579,
+        "nonpermanent_pixels": 26473,
+        "detected_pixels": 3201,
+        "permanent_pixels": 106,
+        "detected_pct": 12.09,
+        "usable_pct": 100.0
+      }
+    }
+  ],
+  "flood_source": "Global Flood Database v1 (Cloud to Street/Floodbase and Dartmouth Flood Observatory). Tellman et al. (2021), Nature, doi:10.1038/s41586-021-03695-w. CC BY-NC 4.0. Aggregated and clipped for noncommercial academic research.",
+  "flood_documentation": "https://developers.google.com/earth-engine/datasets/catalog/GLOBAL_FLOOD_DB_MODIS_EVENTS_V1"
+}
